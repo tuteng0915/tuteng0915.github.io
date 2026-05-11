@@ -47,6 +47,13 @@
   },
   "publications": [
     {
+      "title": "Discrete Diffusion for Bundle Construction",
+      "venue": "ICLR 2026",
+      "year": 2026,
+      "authors": "Teng Tu, Ai Li, Yunshan Ma, Shuo Xu, Xiaohao Liu, Haokai Ma, Liang Pang, Tat-Seng Chua",
+      "pdf": "DDBC_ICLR2026.pdf"
+    },
+    {
       "title": "Integrating Symbolic and Waveform Music into Large Language Models",
       "venue": "MMM 2026",
       "year": 2026,
@@ -54,18 +61,11 @@
       "pdf": "UniMuLM_MMM2026.pdf"
     },
     {
-      "title": "MusicSem: A Semantically Rich Language-Audio Dataset of Organic Musical Discourse",
-      "venue": "Preprint",
-      "year": 2025,
-      "authors": "Rebecca Salganik, Teng Tu, Fei-Yueh Chen, Xiaohao Liu, Yunshan Ma, Diyi Yang, Guillaume Salha-Galvan, Anson Kahng, Jian Kang",
-      "pdf": "MusicSem.pdf"
-    },
-    {
-      "title": "Enhancing Dynamics Modeling in Video-to-Music Generation",
-      "venue": "Under Review",
-      "year": 2024,
-      "authors": "Xiaohao Liu, Teng Tu, Yunshan Ma, Tat-Seng Chua",
-      "pdf": "DyViM.pdf"
+      "title": "VibeMus: Proactive Agentic System for Music Personalization",
+      "venue": "AsiaMM 2026",
+      "year": 2026,
+      "authors": "Zhiliang Guo, Teng Tu, Yunshan Ma, Xun Yang",
+      "pdf": "VibeMus_AsiaMM2026.pdf"
     },
     {
       "title": "ContextCam: Bridging Context Awareness with Creative Human-AI Image Co-Creation",
@@ -83,10 +83,31 @@
     },
     {
       "title": "CogKR: Cognitive Graph for Multi-hop Knowledge Reasoning",
-      "venue": "TKDE 2021",
-      "year": 2021,
+      "venue": "TKDE 2022",
+      "year": 2022,
       "authors": "Zhengxiao Du, Chang Zhou, Jiangchao Yao, Teng Tu, Letian Cheng, Hongxia Yang, Jingren Zhou",
-      "pdf": "CogKR_TKDE2021.pdf"
+      "pdf": "CogKR_TKDE2022.pdf"
+    },
+    {
+      "title": "Agentic World Modeling: Foundations, Capabilities, Laws, and Beyond",
+      "venue": "Preprint",
+      "year": 2026,
+      "authors": "Meng Chu, Xuan Billy Zhang, Qinghong Lin, Lingdong Kong, Jize Zhang, Teng Tu, Weijian Ma, et al.",
+      "pdf": ""
+    },
+    {
+      "title": "MusicSem: A Semantically Rich Language-Audio Dataset of Organic Musical Discourse",
+      "venue": "Preprint",
+      "year": 2025,
+      "authors": "Rebecca Salganik, Teng Tu, Fei-Yueh Chen, Xiaohao Liu, Yunshan Ma, Diyi Yang, Guillaume Salha-Galvan, Anson Kahng, Jian Kang",
+      "pdf": "MusicSem.pdf"
+    },
+    {
+      "title": "Enhancing Dynamics Modeling in Video-to-Music Generation",
+      "venue": "Preprint",
+      "year": 2025,
+      "authors": "Xiaohao Liu, Teng Tu, Yunshan Ma, Tat-Seng Chua",
+      "pdf": "DyViM.pdf"
     }
   ],
   "education": [
@@ -127,11 +148,28 @@
     "research": [
       {
         "org": "NExT++ Research Center, National University of Singapore",
-        "role": "Research Intern",
+        "role": "M.Sc. & Ph.D. Student",
         "dates": "Jan 2024 - Present",
         "logo": "assets/img/nextpp.png",
-        "focus": "Multi-Modal Language Model, Multimedia Information Retrieval",
+        "focus": "Personalization & Recommendation, Multimodal Information Retrieval",
         "projects": [
+          {
+            "name": "DDBC: Discrete Diffusion for Bundle Construction",
+            "status": "(ICLR 2026)",
+            "bullets": [
+              "Proposed DDBC, a discrete diffusion model for bundle construction that captures item compatibility through structured generation.",
+              "Modeled bundle coherence beyond pairwise similarity, enabling richer compositional understanding across item sets.",
+              "Served as the main contributor, leading idea development, experimentation, and paper writing."
+            ]
+          },
+          {
+            "name": "VibeMus: Proactive Agentic System for Music Personalization",
+            "status": "(AsiaMM 2026, Best Demo Paper)",
+            "bullets": [
+              "Led VibeMus, a proactive agentic framework for music recommendation that adapts to evolving user preferences.",
+              "Designed the system architecture and preference-tracking pipeline; mentored an undergraduate contributor through publication."
+            ]
+          },
           {
             "name": "UniMuLM: Unified Music-Language Model for Symbolic and Waveform Integration",
             "status": "(MMM 2026)",
@@ -143,7 +181,7 @@
           },
           {
             "name": "Enhancing Dynamics Modeling in Video-to-Music Generation",
-            "status": "(arxiv)",
+            "status": "(arXiv 2025)",
             "bullets": [
               "Proposed DyViM, a dynamics-aware model for improving synchronization in video-to-music generation tasks.",
               "Outperformed state-of-the-art methods, demonstrating superior synchronization and music quality on public benchmarks.",
@@ -222,6 +260,10 @@
     ]
   },
   "honors": [
+    {
+      "name": "Best Paper Award, MMM 2026",
+      "year": "2026"
+    },
     {
       "name": "Academic Excellence Scholarship, Tsinghua University",
       "year": "2023"
