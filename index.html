@@ -1,101 +1,135 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Teng Tu</title>
-  <meta name="description" content="Teng Tu (涂腾) — Multimodal Language Models, Multimedia Retrieval, Music-Language Modeling." />
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teng Tu · 涂腾</title>
+  <meta name="description" content="Teng Tu, Ph.D. student at the National University of Singapore. Research in diffusion language models, multimodal retrieval and representation learning.">
+  <script>try{const t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.dataset.theme='dark'}catch{}</script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://tuteng0915.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Teng Tu · National University of Singapore">
+  <meta property="og:description" content="Research on diffusion models, multimodal learning and recommendation. Papers, talks and academic CV.">
+  <meta property="og:url" content="https://tuteng0915.github.io/">
+  <meta property="og:image" content="https://tuteng0915.github.io/assets/img/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Teng Tu, National University of Singapore">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/SourceSerif4.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=topbar4">
+  <script defer src="assets/js/figures.js"></script>
+  <script defer src="assets/js/research.js?v=folio2"></script>
+  <script defer src="assets/js/publications.js"></script>
+  <script defer src="assets/js/gallery.js"></script>
+  <script defer src="assets/js/main.js?v=topbar2"></script>
+  <link rel="stylesheet" href="assets/css/astral.css?v=folio-ink">
+  <script defer src="assets/js/astral.js?v=folio-ink"></script>
+  <script defer src="assets/js/waves.js"></script>
 </head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-
-  <header class="header" id="top">
-    <div class="container header__inner">
-      <a class="brand" href="#top" aria-label="Home">
-        <span class="brand__name" id="brandName">Teng Tu</span>
-      </a>
-      <nav class="nav" aria-label="Primary">
-        <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu">Menu</button>
-        <div class="nav__menu" id="navMenu">
-          <a href="#about">About</a>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <div class="container header__inner">
+    <a class="brand" href="#top" aria-label="Teng Tu, home">
+      <span id="brandName">Teng Tu</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <div class="nav__menu" id="navMenu">
+        <div class="nav__row">
+          <a href="#about" aria-current="location">About</a>
+          <a href="#research">Research</a>
+          <a href="#news">News</a>
           <a href="#publications">Publications</a>
+        </div>
+        <div class="nav__row">
           <a href="#education">Education</a>
           <a href="#experience">Experience</a>
-          <a href="#skills">Skills</a>
           <a href="#honors">Honors</a>
-          <button class="themeToggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle theme"></button>
+          <a href="#service">Service</a>
+          <a href="#beyond">Beyond</a>
         </div>
-      </nav>
+      </div>
+    </nav>
+    <a id="cv" download="Teng-Tu-CV.pdf">Download CV ↓</a>
+    <button class="themeToggle" id="themeToggle" type="button" aria-label="Toggle dark mode"></button>
+  </div>
+</header>
+<main id="main" class="container">
+  <section class="hero" id="about">
+    <canvas id="waves" aria-hidden="true"></canvas>
+    <div class="bio">
+      <div class="affiliation"><span class="pulse"></span>National University of Singapore</div>
+      <h1><span id="nameHeading">Teng Tu</span> <span id="nameZh" lang="zh">涂腾</span></h1>
+      <div id="aboutText"></div>
+      <div id="quickLinks" aria-label="Contact and profiles"></div>
     </div>
-  </header>
-
-  <main id="main">
-    <section class="hero" id="about">
-      <div class="container hero__grid">
-        <div class="hero__photoCol">
-          <div class="hero__photoWrap" aria-hidden="true">
-            <img id="profilePhoto" class="hero__photo" alt="Profile photo" />
-          </div>
-          <h1 class="hero__title" id="nameHeading"> Teng Tu &nbsp <span id="nameZh"> ( 涂腾 ) </span></h1>
-        </div>
-
-        <div class="hero__content">
-          <p class="hero__headline" id="headline">Multimodal Language Models · Multimedia Retrieval · Music-Language Modeling</p>
-
-          <div class="hero__about" id="aboutText"></div>
-
-          <div class="hero__links" id="quickLinks" aria-label="Links"></div>
-        </div>
+    <img class="portrait" src="assets/img/profile.png" alt="Teng Tu" id="profilePhoto" width="2281" height="2894">
+  </section>
+  <section class="section" id="research" aria-labelledby="researchTitle">
+    <h2 id="researchTitle">Research directions</h2>
+    <div class="researchBody">
+      <div id="directions"></div>
+      <figure id="researchPlot" hidden></figure>
+    </div>
+  </section>
+  <section class="section" id="news"><h2>Recent news</h2><ul id="newsList"></ul></section>
+  <section class="section" id="publications">
+    <div class="sectionHead">
+      <h2>Publications</h2>
+      <div class="filterBar">
+      <select id="topic" aria-label="Research direction"><option value="">All topics</option></select>
+      <div class="filters" role="group" aria-label="Filter publications">
+        <button data-filter="all" aria-pressed="true">All</button>
+        <button data-filter="first" aria-pressed="false">First author</button>
+        <button data-filter="preprint" aria-pressed="false">Preprints</button>
       </div>
-    </section>
-
-    <section class="section" id="publications">
-      <div class="container">
-        <h2>Publications</h2>
-        <div class="pubs" id="pubList"></div>
       </div>
-    </section>
-
-    <section class="section" id="education">
-      <div class="container">
-        <h2>Education</h2>
-        <div class="eduGrid" id="eduList"></div>
+    </div>
+    <div class="sr-only" id="resultCount" role="status"></div>
+    <div id="pubList"></div>
+  </section>
+  <section class="section" id="education"><h2>Education</h2><div id="eduList"></div></section>
+  <section class="section" id="experience">
+    <h2>Research &amp; industry experience</h2><div id="expList"></div>
+    <details id="skills"><summary>Technical skills</summary><div id="skillsGrid"></div></details>
+  </section>
+  <section class="section" id="honors"><h2>Honors &amp; awards</h2><div id="honorsList"></div></section>
+  <section class="section" id="service"><h2>Academic service</h2><div class="triptych"></div></section>
+  <section class="section" id="beyond" aria-labelledby="galleryTitle">
+    <div class="reelHead">
+      <h2 id="galleryTitle">Beyond research</h2>
+      <div class="reelControls" hidden>
+        <button type="button" aria-label="Scroll photos left">←</button>
+        <button type="button" aria-label="Scroll photos right">→</button>
       </div>
-    </section>
-
-    <section class="section" id="experience">
-      <div class="container">
-        <h2>Experience</h2>
-        <div class="exp" id="expList"></div>
-      </div>
-    </section>
-
-    <section class="section" id="skills">
-      <div class="container">
-        <h2>Skills</h2>
-        <div class="skills" id="skillsGrid"></div>
-      </div>
-    </section>
-
-    <section class="section" id="honors">
-      <div class="container">
-        <h2>Honors</h2>
-        <div class="honors" id="honorsList"></div>
-      </div>
-    </section>
-
-    <footer class="footer">
-      <div class="container footer__inner">
-        <span id="footerName">Teng Tu</span>
-        <span class="footer__sep">·</span>
-        <span id="footerYear"></span>
-      </div>
-    </footer>
-  </main>
-
-  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
-
-  <script src="assets/js/main.js" defer></script>
+    </div>
+    <div id="reel" hidden></div>
+    <div class="triptych"></div>
+  </section>
+</main>
+<dialog id="photoDialog" aria-label="Photographs">
+  <div>
+    <button type="button" aria-label="Close photograph">×</button>
+    <img alt="">
+    <div class="photoBar">
+      <span aria-live="polite"></span>
+      <button type="button" aria-label="Previous photograph">←</button>
+      <button type="button" aria-label="Next photograph">→</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="copyDialog"><form method="dialog"><h3>Copy</h3><textarea aria-label="Text to copy" readonly></textarea><button>Close</button></form></dialog>
+<footer class="container"><span>© <span id="footerYear"></span> <span id="footerName">Teng Tu</span></span><span id="localTime"></span><a href="#top">Back to top ↑</a></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog id="figureDialog" aria-labelledby="figureTitle" aria-describedby="figureCaption">
+  <div>
+    <button type="button" aria-label="Close figure">×</button>
+    <h3 id="figureTitle"></h3>
+    <img alt="">
+    <p id="figureCaption"></p>
+  </div>
+</dialog>
 </body>
 </html>

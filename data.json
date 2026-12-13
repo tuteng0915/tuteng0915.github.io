@@ -2,16 +2,17 @@
   "profile": {
     "name_en": "Teng Tu",
     "name_zh": "涂腾",
-    "headline": "Multimodal Language Models · Multimedia Retrieval · Diffusion Model",
+    "headline": "Diffusion models · Multimodal learning · Recommendation",
     "location": "Singapore",
     "photo": {
       "src": "assets/img/profile.png",
       "placeholder": "assets/img/profile.png",
-      "alt": "Profile photo"
+      "alt": "Teng Tu"
     },
     "about": [
-      "Hi! I'm Teng Tu (涂腾), a Ph.D. student at the National University of Singapore, advised by Prof. Tat-Seng Chua. My research sits at the intersection of generative modeling, multimodal retrieval, and representation learning. Recently, I focus on diffusion language models: via distillation, flow-based learning, and trajectory planning to move beyond similarity-based alignment, and to learn representations with stronger spatial grounding, richer relationships, and causal structure, leading to more trustworthy outputs.",
-      "Outside of research, I enjoy traveling, taking photos, cooking, or writing stage-play scripts."
+      "I’m a Ph.D. student at the National University of Singapore, advised by Prof. Tat-Seng Chua. I work on generative modeling, multimodal retrieval, and representation learning.",
+      "I study how diffusion language models represent spatial relationships and causal structure. My current work explores distillation, flow-based learning, and trajectory planning.",
+      "Outside research, I enjoy photography, travel, cooking and writing plays."
     ],
     "links_open": [
       {
@@ -43,71 +44,184 @@
         "copy": "https://xhslink.com/m/1ZRU7EzxMZJ",
         "toast": "Link copied"
       }
-    ]
+    ],
+    "affiliation": "National University of Singapore",
+    "cv": "assets/Teng-Tu-CV.pdf"
   },
   "publications": [
     {
       "title": "Discrete Diffusion for Bundle Construction",
-      "venue": "ICLR 2026",
+      "venue": "ICLR",
       "year": 2026,
-      "authors": "Teng Tu, Ai Li, Yunshan Ma, Shuo Xu, Xiaohao Liu, Haokai Ma, Liang Pang, Tat-Seng Chua",
-      "pdf": "DDBC_ICLR2026.pdf"
+      "authors": "Teng Tu, Li Ai, Yunshan Ma, Shuo Xu, Xiaohao Liu, Haokai Ma, Liang Pang, Tat-Seng Chua",
+      "pdf": "",
+      "figure": {
+        "src": "assets/img/papers/ddbc.webp",
+        "alt": "Bundles are tokenized, masked and reconstructed through reverse diffusion.",
+        "caption": "Figure 1 · The DDBC framework"
+      },
+      "url": "https://openreview.net/pdf?id=dKyhgfe50H",
+      "note": "Equal contribution · Teng Tu & Li Ai",
+      "id": "DDBC",
+      "code": "https://github.com/LiAi16/DDBC",
+      "takeaway": "A playlist or outfit can be completed as a set, without deciding which item comes first.",
+      "abstract": "As a central task in product bundling, bundle construction aims to select a subset of items from large item catalogs to build an entire bundle or, more practically, complete a partial bundle. Existing methods often rely on the sequential construction paradigm that predicts items one at a time, nevertheless, this paradigm is fundamentally unsuitable for the essentially unordered bundles. In contrast, non-sequential methods model a bundle as a set, but still face two dimensionality curses: the combinatorial space grows exponentially with both bundle length and catalog size. Accordingly, we identify two technical challenges: 1) how to effectively and efficiently model the higher-order intra-bundle relations with the growth of bundle length; and 2) how to learn item representations that remain discriminative while avoiding search directly over a huge item catalog. To address these challenges, we propose DDBC, a Discrete Diffusion model for Bundle Construction. DDBC leverages a masked denoising diffusion process to build bundles non-sequentially, capturing joint dependencies among items without relying on a fixed decoding order, thereby partially alleviating the combinatorial challenge introduced by increasing bundle length. To mitigate the curse of large catalog size, we integrate residual vector quantization (RVQ), which compresses item embeddings into discrete codes drawn from a globally shared codebook, enabling more efficient search while retaining semantic granularity. We evaluate our method on real-world bundle construction datasets of music playlist continuation and fashion outfit completion, and the experimental results show that DDBC can achieve more than 100% relative performance improvements compared with state-of-the-art baseline methods. Ablation and model analyses further confirm the effectiveness of both the diffusion backbone and the RVQ tokenizer, with gains becoming more pronounced for longer bundles and larger catalogs. Our code is available at https://github.com/241416/DDBC.",
+      "book": "The Fourteenth International Conference on Learning Representations",
+      "poster": "assets/talks/DDBC-poster.pdf",
+      "talk": "https://slideslive.com/39059247/discrete-diffusion-for-bundle-construction"
     },
     {
       "title": "Integrating Symbolic and Waveform Music into Large Language Models",
-      "venue": "MMM 2026",
+      "venue": "MMM",
       "year": 2026,
       "authors": "Teng Tu, Xiaohao Liu, Yunshan Ma, Ji Qi, Tat-Seng Chua",
-      "pdf": "UniMuLM_MMM2026.pdf"
+      "pdf": "UniMuLM_MMM2026.pdf",
+      "figure": {
+        "src": "assets/img/papers/unimulm.webp",
+        "alt": "The unified encoder aligns symbolic notes with audio at the frame and beat levels.",
+        "caption": "Figure 3 · Aligning symbolic music and waveforms"
+      },
+      "id": "UniMuLM",
+      "award": "Best Paper Award",
+      "url": "https://doi.org/10.1007/978-981-95-6957-1_7",
+      "takeaway": "Matching notes to recordings at several time scales lets one model read a score and listen to a performance.",
+      "abstract": "Music, as a unique and integral element of human life, is characterized by its complex structures, intricate details, and the fusion of multimodal information. Recent study advance music understanding by leveraging knowledge and reasoning capabilities derived from Large Language Models (LLMs). However, they often lack compatibility and fail to fully utilize the complementary strengths of diverse representations (e.g., ABC, MIDI, Waveform). To address these limitations, we propose a unified music-language model framework, named UniMuLM, transitioning from single-representation approaches to the integration of multiple music representations for LLM. Unifying different music representation formats poses challenges such as patch integrity and boundary ambiguity that arise from temporal discrepancies across these representations. To address these issues, UniMuLM employs a unified encoder that hierarchically aligns representations across multiple granularities, using contrastive learning and cross-reconstruction training to support coherent integration. Fine-tuned in multiple stages on open-source datasets, UniMuLM demonstrates the potential to handle dual-representation inputs. Notably, it achieves performance competitive with specialized waveform-only models on music understanding tasks, while surpassing open-source baselines in downstream applications such as music knowledge answering and ABC melody completion.",
+      "doi": "10.1007/978-981-95-6957-1_7",
+      "book": "MultiMedia Modeling",
+      "slides": "assets/talks/UniMuLM-slides.pdf"
     },
     {
       "title": "VibeMus: Proactive Agentic System for Music Personalization",
-      "venue": "AsiaMM 2026",
-      "year": 2026,
+      "venue": "MMAsia",
+      "year": 2025,
       "authors": "Zhiliang Guo, Teng Tu, Yunshan Ma, Xun Yang",
-      "pdf": "VibeMus_AsiaMM2026.pdf"
+      "pdf": "",
+      "figure": {
+        "src": "assets/img/papers/vibemus.webp",
+        "alt": "The agent clarifies musical preferences through dialogue and translates editing requests into generation instructions.",
+        "caption": "Figure 1 · The VibeMus system"
+      },
+      "url": "https://doi.org/10.1145/3743093.3771663",
+      "code": "https://github.com/tuteng0915/VibeMus",
+      "award": "Best Demo Award",
+      "id": "VibeMus",
+      "takeaway": "A few questions about mood, lyrics and style help turn a vague musical idea into a personalized song.",
+      "abstract": "Large language models (LLMs) enable diverse forms of AI-assisted creation, yet they often struggle to bridge the preference-articulation gap: users may provide incomplete or vague intentions or lack the vocabulary to specify what they want, yielding outputs misaligned with true preferences. To address this gap and facilitate music creation in a vibe-centric environment, we introduce VibeMus, a proactive agentic system built on open-source components. The system engages in multi-turn dialogue to progressively determine the music’s emotion, genre, lyrics, and other aspects before generation. Simulated evaluations show that proactive clarification improves alignment with users’ intended nuances. Our approach is training-free, leveraging an open-source music model, an open-source agentic framework, and publicly available LLM APIs. We release our code, showcase several demos, and provide additional details at https://github.com/tuteng0915/VibeMus.",
+      "doi": "10.1145/3743093.3771663",
+      "book": "Proceedings of the 7th ACM International Conference on Multimedia in Asia"
     },
     {
       "title": "ContextCam: Bridging Context Awareness with Creative Human-AI Image Co-Creation",
-      "venue": "CHI 2024",
+      "venue": "CHI",
       "year": 2024,
       "authors": "Xianzhe Fan, Zihan Wu, Chun Yu, Fenggui Rao, Weinan Shi, Teng Tu",
-      "pdf": "ContextCam_CHI2024.pdf"
+      "pdf": "ContextCam_CHI2024.pdf",
+      "figure": {
+        "src": "assets/img/papers/contextcam.webp",
+        "alt": "Three input and output pairs show a sketch becoming a bridge, an architectural scene at night and a street photo reimagined as a cartoon.",
+        "caption": "Figure 6 (g–i) · Examples from ContextCam",
+        "thumbnail": "assets/img/papers/contextcam-preview.webp"
+      },
+      "url": "https://doi.org/10.1145/3613904.3642129",
+      "id": "ContextCam",
+      "takeaway": "A sketch, a nearby landmark or the song playing in the background can become the starting point for an image.",
+      "abstract": "The rapid advancement of AI-generated content (AIGC) promises to transform various aspects of human life significantly. This work particularly focuses on the potential of AIGC to revolutionize image creation, such as photography and self-expression. We introduce ContextCam, a novel human-AI image co-creation system that integrates context awareness with mainstream AIGC technologies like Stable Diffusion. ContextCam provides user’s image creation process with inspiration by extracting relevant contextual data, and leverages Large Language Model-based (LLM) multi-agents to co-create images with the user. A study with 16 participants and 136 scenarios revealed that ContextCam was well-received, showcasing personalized and diverse outputs as well as interesting user behavior patterns. Participants provided positive feedback on their engagement and enjoyment when using ContextCam, and acknowledged its ability to inspire creativity.",
+      "doi": "10.1145/3613904.3642129",
+      "book": "Proceedings of the 2024 CHI Conference on Human Factors in Computing Systems"
     },
     {
       "title": "GOAL: A Challenging Knowledge-grounded Video Captioning Benchmark for Real-time Soccer Commentary Generation",
-      "venue": "CIKM 2023",
+      "venue": "CIKM",
       "year": 2023,
       "authors": "Ji Qi, Jifan Yu, Teng Tu, Kunyu Gao, Yifan Xu, Xinyu Guan, Xiaozhi Wang, Bin Xu, Lei Hou, Juanzi Li, Jie Tang",
-      "pdf": "GOAL_CIKM2023.pdf"
+      "pdf": "GOAL_CIKM2023.pdf",
+      "figure": {
+        "src": "assets/img/papers/goal.webp",
+        "alt": "A soccer clip paired with a generic caption and a commentary informed by player and team information.",
+        "caption": "Figure 1 · Knowledge-grounded soccer commentary"
+      },
+      "url": "https://arxiv.org/abs/2303.14655",
+      "id": "GOAL",
+      "code": "https://github.com/THU-KEG/goal",
+      "doi": "10.1145/3583780.3615120",
+      "takeaway": "GOAL links soccer footage to facts about players and teams so a model can explain who scored and how.",
+      "abstract": "Despite the recent emergence of video captioning models, how to generate vivid, fine-grained video descriptions based on the background knowledge (i.e., long and informative commentary about the domain-specific scenes with appropriate reasoning) is still far from being solved, which however has great applications such as automatic sports narrative. In this paper, we present GOAL, a benchmark of over 8.9k soccer video clips, 22k sentences, and 42k knowledge triples for proposing a challenging new task setting as Knowledge-grounded Video Captioning (KGVC). Moreover, we conduct experimental adaption of existing methods to show the difficulty and potential directions for solving this valuable and applicable task. Our data and code are available at https://github.com/THU-KEG/goal.",
+      "book": "Proceedings of the 32nd ACM International Conference on Information and Knowledge Management"
     },
     {
       "title": "CogKR: Cognitive Graph for Multi-hop Knowledge Reasoning",
-      "venue": "TKDE 2022",
-      "year": 2022,
-      "authors": "Zhengxiao Du, Chang Zhou, Jiangchao Yao, Teng Tu, Letian Cheng, Hongxia Yang, Jingren Zhou",
-      "pdf": "CogKR_TKDE2022.pdf"
+      "venue": "TKDE",
+      "year": 2023,
+      "authors": "Zhengxiao Du, Chang Zhou, Jiangchao Yao, Teng Tu, Letian Cheng, Hongxia Yang, Jingren Zhou, Jie Tang",
+      "pdf": "CogKR_TKDE2021.pdf",
+      "figure": {
+        "src": "assets/img/papers/cogkr.webp",
+        "alt": "The two systems expand the cognitive graph and reason over it to rank potential answers.",
+        "caption": "Figure 2 · The CogKR framework"
+      },
+      "url": "https://doi.org/10.1109/TKDE.2021.3104310",
+      "note": "Online 2021",
+      "id": "CogKR",
+      "code": "https://github.com/THUDM/CogKR",
+      "takeaway": "Several paths through a knowledge graph can support an answer that no single path explains.",
+      "abstract": "Inferring new facts from an existing knowledge graph with explainable reasoning processes is an important problem, known as knowledge graph (KG) reasoning. The problem is often formulated as finding the specific path that represents the query relation and connects the query entity and the correct answer. However, due to the limited expressiveness of individual paths, the majority of previous works failed to capture the complex subgraph structure in the graph. We propose CogKR that traverses the knowledge graph to conduct multi-hop reasoning. More specifically, motivated by the dual process theory from cognitive science, our framework is composed of an extension module and a reasoning module. By setting up a cognitive graph through iteratively coordinating the two modules, CogKR can cope with more complex reasoning scenarios in the form of subgraphs instead of individual paths. Experiments on three knowledge graph reasoning benchmarks demonstrate that CogKR achieves significant improvements in accuracy compared with previous methods while providing the explainable capacity. Moreover, we evaluate CogKR on the challenging one-shot link prediction task, exhibiting the superiority of the framework on accuracy and scalability compared to the state-of-the-arts.",
+      "doi": "10.1109/TKDE.2021.3104310",
+      "book": "IEEE Transactions on Knowledge and Data Engineering"
     },
     {
       "title": "Agentic World Modeling: Foundations, Capabilities, Laws, and Beyond",
       "venue": "Preprint",
       "year": 2026,
-      "authors": "Meng Chu, Xuan Billy Zhang, Qinghong Lin, Lingdong Kong, Jize Zhang, Teng Tu, Weijian Ma, et al.",
-      "pdf": ""
+      "authors": "Meng Chu, Xuan Billy Zhang, Kevin Qinghong Lin, Lingdong Kong, Jize Zhang, Teng Tu, Weijian Ma, et al.",
+      "pdf": "",
+      "figure": {
+        "src": "assets/img/papers/world.webp",
+        "alt": "Agentic world modeling across physical, digital, social and scientific domains.",
+        "caption": "Project banner · Agentic World Modeling"
+      },
+      "url": "https://arxiv.org/abs/2604.22748",
+      "code": "https://github.com/matrix-agent/awesome-agentic-world-modeling",
+      "id": "AWM",
+      "project": "https://agentic-world-modeling.xyz",
+      "takeaway": "We compare how agents predict one step, simulate future actions and learn from failed predictions.",
+      "abstract": "As AI systems move from generating text to accomplishing goals through sustained interaction, the ability to model environment dynamics becomes a central bottleneck. Agents that manipulate objects, navigate software, coordinate with others, or design experiments require predictive environment models, yet the term world model carries different meanings across research communities. We introduce a \"levels x laws\" taxonomy organized along two axes. The first defines three capability levels: L1 Predictor, which learns one-step local transition operators; L2 Simulator, which composes them into multi-step, action-conditioned rollouts that respect domain laws; and L3 Evolver, which autonomously revises its own model when predictions fail against new evidence. The second identifies four governing-law regimes: physical, digital, social, and scientific. These regimes determine what constraints a world model must satisfy and where it is most likely to fail. Using this framework, we synthesize over 400 works and summarize more than 100 representative systems spanning model-based reinforcement learning, video generation, web and GUI agents, multi-agent social simulation, and AI-driven scientific discovery. We analyze methods, failure modes, and evaluation practices across level-regime pairs, propose decision-centric evaluation principles and a minimal reproducible evaluation package, and outline architectural guidance, open problems, and governance challenges. The resulting roadmap connects previously isolated communities and charts a path from passive next-step prediction toward world models that can simulate, and ultimately reshape, the environments in which agents operate. Code and resources are available at: https://github.com/matrix-agent/awesome-agentic-world-modeling.",
+      "arxiv": "2604.22748",
+      "citationAuthors": "Chu, Meng and Zhang, Xuan Billy and Lin, Kevin Qinghong and Kong, Lingdong and Zhang, Jize and Tu, Teng and Ma, Weijian and Huang, Ziqi and Yang, Senqiao and Huang, Wei and Jin, Yeying and Rao, Zhefan and Ye, Jinhui and Lin, Xinyu and Zhang, Xichen and Hu, Qisheng and Yang, Shuai and Shen, Leyang and Chow, Wei and Dong, Yifei and Wu, Fengyi and Long, Quanyu and Xia, Bin and Yu, Shaozuo and Zhu, Mingkang and Zhang, Wenhu and Huang, Jiehui and Gui, Haokun and Li, Runyi and Tang, Chenyu and Huang, Dong and Chen, Xuhang and Liu, Rui and Li, Chengzu and Du, Shiyi and Huang, Xu and Che, Haoxuan and Chen, Long and Chen, Qifeng and Wang, Wenya and Zhang, Wenxuan and Qi, Xiaojuan and Deng, Yang and Li, Yanwei and Shou, Mike Zheng and Cheng, Zhi-Qi and Ng, See-Kiong and Liu, Ziwei and Torr, Philip and Jia, Jiaya"
     },
     {
-      "title": "MusicSem: A Semantically Rich Language-Audio Dataset of Organic Musical Discourse",
+      "title": "MusicSem: A Semantically Rich Language–Audio Dataset of Natural Music Descriptions",
       "venue": "Preprint",
-      "year": 2025,
-      "authors": "Rebecca Salganik, Teng Tu, Fei-Yueh Chen, Xiaohao Liu, Yunshan Ma, Diyi Yang, Guillaume Salha-Galvan, Anson Kahng, Jian Kang",
-      "pdf": "MusicSem.pdf"
+      "year": 2026,
+      "authors": "Rebecca Salganik, Teng Tu, Fei-Yueh Chen, Xiaohao Liu, Keifeng Lu, Ethan Luvisia, Zhiyao Duan, Guillaume Salha-Galvan, Anson Kahng, Yunshan Ma, Jian Kang",
+      "pdf": "",
+      "figure": {
+        "src": "assets/img/papers/musicsem.webp",
+        "alt": "A genre word cloud, song frequency plot and distribution of description lengths.",
+        "caption": "Figure 5 · A closer look at the MusicSem dataset"
+      },
+      "url": "https://arxiv.org/abs/2602.17769",
+      "id": "MusicSem",
+      "project": "https://music-sem-web.vercel.app/",
+      "takeaway": "Listeners often describe a song through a memory or a mood. MusicSem pairs those descriptions with audio.",
+      "abstract": "Music representation learning is central to music information retrieval and generation. While recent advances in multimodal learning have improved alignment between text and audio for tasks such as cross-modal music retrieval, text-to-music generation, and music-to-text generation, existing models often struggle to capture users’ expressed intent in natural language descriptions of music. This observation suggests that the datasets used to train and evaluate these models do not fully reflect the broader and more natural forms of human discourse through which music is described. In this paper, we introduce MusicSem, a dataset of 32,493 language–audio pairs derived from organic music-related discussions on the social media platform Reddit. Compared to existing datasets, MusicSem captures a broader spectrum of musical semantics, reflecting how listeners naturally describe music in nuanced and human-centered ways. To structure these expressions, we propose a taxonomy of five semantic categories: descriptive, atmospheric, situational, metadata-related, and contextual. In addition to the construction, analysis, and release of MusicSem, we use the dataset to evaluate a wide range of multimodal models for retrieval and generation, highlighting the importance of modeling fine-grained semantics. Overall, MusicSem serves as a novel semantics-aware resource to support future research on human-aligned multimodal music representation learning.",
+      "arxiv": "2602.17769"
     },
     {
-      "title": "Enhancing Dynamics Modeling in Video-to-Music Generation",
+      "title": "Extending Visual Dynamics for Video-to-Music Generation",
       "venue": "Preprint",
       "year": 2025,
       "authors": "Xiaohao Liu, Teng Tu, Yunshan Ma, Tat-Seng Chua",
-      "pdf": "DyViM.pdf"
+      "pdf": "DyViM.pdf",
+      "figure": {
+        "src": "assets/img/papers/dyvim.webp",
+        "alt": "Dance movements and a scene change align with variations in the music waveform.",
+        "caption": "Figure 1 · Motion, scene transitions and music"
+      },
+      "url": "https://arxiv.org/abs/2504.07594",
+      "id": "DyViM",
+      "takeaway": "Tracking motion frame by frame helps generated music follow a dancer’s steps or a sudden cut between scenes.",
+      "abstract": "Music profoundly enhances video production by improving quality, engagement, and emotional resonance, sparking growing interest in video-to-music generation. Despite recent advances, existing approaches remain limited in specific scenarios or undervalue the visual dynamics. To address these limitations, we focus on tackling the complexity of dynamics and resolving temporal misalignment between video and music representations. To this end, we propose DyViM, a novel framework to enhance dynamics modeling for video-to-music generation. Specifically, we extract frame-wise dynamics features via a simplified motion encoder inherited from optical flow methods, followed by a self-attention module for aggregation within frames. These dynamic features are then incorporated to extend existing music tokens for temporal alignment. Additionally, high-level semantics are conveyed through a cross-attention mechanism, and an annealing tuning strategy benefits to fine-tune well-trained music decoders efficiently, therefore facilitating seamless adaptation. Extensive experiments demonstrate DyViM’s superiority over state-of-the-art (SOTA) methods.",
+      "arxiv": "2504.07594"
     }
   ],
   "education": [
@@ -118,8 +232,7 @@
         {
           "degree": "Ph.D. in Integrative Sciences and Engineering",
           "dates": "Aug 2025 - Present",
-          "details": [
-          ]
+          "details": []
         },
         {
           "degree": "M.Sc. in Computing (Artificial Intelligence)",
@@ -138,7 +251,8 @@
           "degree": "B.Sc. in Computer Science and Technology",
           "dates": "Sep 2019 - Jun 2023",
           "details": [
-            "Advisor: Prof. Jie Tang, Prof. Bin Xu"
+            "Advisor: Prof. Jie Tang, Prof. Bin Xu",
+            "Minor in Drama Literature"
           ]
         }
       ]
@@ -164,7 +278,7 @@
           },
           {
             "name": "VibeMus: Proactive Agentic System for Music Personalization",
-            "status": "(AsiaMM 2026, Best Demo Paper)",
+            "status": "(MMAsia 2025, Best Demo Award)",
             "bullets": [
               "Led VibeMus, a proactive agentic framework for music recommendation that adapts to evolving user preferences.",
               "Designed the system architecture and preference-tracking pipeline; mentored an undergraduate contributor through publication."
@@ -180,7 +294,7 @@
             ]
           },
           {
-            "name": "Enhancing Dynamics Modeling in Video-to-Music Generation",
+            "name": "Extending Visual Dynamics for Video-to-Music Generation",
             "status": "(arXiv 2025)",
             "bullets": [
               "Proposed DyViM, a dynamics-aware model for improving synchronization in video-to-music generation tasks.",
@@ -188,7 +302,8 @@
               "Contributed to architecture design, ablation studies, and result analysis, solving temporal misalignment challenges."
             ]
           }
-        ]
+        ],
+        "summary": "I work on recommendation and music understanding. I led the development of DDBC and UniMuLM and mentored an undergraduate researcher on VibeMus."
       },
       {
         "org": "Knowledge Engineering Group (KEG), Tsinghua University",
@@ -208,7 +323,7 @@
           },
           {
             "name": "CogKR: Cognitive Graph for Multi-hop Knowledge Reasoning",
-            "status": "(TKDE 2021)",
+            "status": "(TKDE 2023, online 2021)",
             "bullets": [
               "Proposed a cognitive graph framework for dynamic path exploration in multi-hop reasoning over complex knowledge graphs.",
               "Addressed reasoning scalability challenges, achieving state-of-the-art performance on benchmark datasets.",
@@ -220,23 +335,32 @@
             "status": "(CHI 2024)",
             "bullets": [
               "Proposed a context-aware co-creation tool enabling iterative user-guided AI image generation.",
-              "Solved user control challenges with an interactive framework, receiving positive feedback from over 50 participants.",
+              "The published evaluation covered 16 participants and 136 scenarios.",
               "Served as team lead, responsible for experimental design, result analysis, and contributing to manuscript writing."
             ]
           }
-        ]
+        ],
+        "summary": "I worked on knowledge graph reasoning and sports commentary, and led the experimental design and analysis for ContextCam."
+      },
+      {
+        "org": "Research Center of Positive Psychology, Tsinghua University",
+        "role": "Research Assistant",
+        "dates": "Sep 2021 - Jan 2022",
+        "logo": "assets/img/THU.jpg",
+        "summary": "I applied natural language processing to emotion recognition in counseling recordings."
       }
     ],
     "internship": [
       {
         "org": "ZhipuAI",
-        "role": "MultiModal Intern",
+        "role": "Multimodal Intern",
         "dates": "Jun 2023 - Sep 2023",
         "logo": "assets/img/zhipu.png",
         "bullets": [
           "Revised and enhanced the Visual Tokenizer for adaptive aspect ratio across a suite of products.",
           "Assisted in drafting four patents for the company's technologies."
-        ]
+        ],
+        "summary": "I adapted a visual tokenizer to handle different image aspect ratios and helped draft four patents."
       },
       {
         "org": "Kuaishou",
@@ -245,7 +369,8 @@
         "logo": "assets/img/kuaishou.png",
         "bullets": [
           "Utilized multi-modal knowledge graphs and sequence annotation, along with entity disambiguation and text matching technologies, to retrieve knowledge-based video for natural language queries."
-        ]
+        ],
+        "summary": "I worked on video retrieval, matching natural language queries to entities in a multimodal knowledge graph."
       },
       {
         "org": "Fourth Paradigm",
@@ -255,14 +380,23 @@
         "bullets": [
           "Explored advanced solutions for knowledge extraction and graph link prediction in academia and industry.",
           "Offered technical insights and user experience enhancements for graph products."
-        ]
+        ],
+        "summary": "I evaluated knowledge extraction and link prediction methods for graph products."
       }
     ]
   },
   "honors": [
     {
+      "name": "Research Achievement Award, National University of Singapore",
+      "year": "2026"
+    },
+    {
       "name": "Best Paper Award, MMM 2026",
       "year": "2026"
+    },
+    {
+      "name": "Best Demo Award, MMAsia 2025",
+      "year": "2025"
     },
     {
       "name": "Academic Excellence Scholarship, Tsinghua University",
@@ -318,5 +452,145 @@
         "Slurm"
       ]
     }
-  ]
+  ],
+  "research": [
+    {
+      "topic": "Beyond Similarity",
+      "question": "Two soccer goals can look almost identical. I study how a model can connect players, teams and match events to explain what makes each goal different.",
+      "papers": [
+        "GOAL",
+        "CogKR"
+      ],
+      "related": [
+        "AWM",
+        "DDBC"
+      ]
+    },
+    {
+      "topic": "Beyond Autoregression",
+      "question": "An outfit has no first item. I use discrete diffusion to generate a set of compatible items without imposing a fixed order.",
+      "papers": [
+        "DDBC"
+      ],
+      "diagram": "bundle",
+      "alt": "An illustrative outfit emerges as masked items are filled in over successive denoising steps."
+    },
+    {
+      "topic": "Beyond a Single Modality",
+      "question": "The same score can sound different in every performance. I study how models connect notation, sound, language and movement.",
+      "papers": [
+        "UniMuLM",
+        "DyViM",
+        "MusicSem"
+      ],
+      "related": [
+        "VibeMus",
+        "ContextCam"
+      ],
+      "diagram": "music",
+      "alt": "Notes in a score correspond to a sequence of sounds in an audio waveform."
+    }
+  ],
+  "news": [
+    {
+      "date": "Apr 2026",
+      "text": "Our survey on agentic world modeling is now on arXiv.",
+      "paper": "AWM"
+    },
+    {
+      "date": "Apr 2026",
+      "text": "NUS Computing featured our Best Paper Award at MMM 2026 for UniMuLM.",
+      "url": "https://www.comp.nus.edu.sg/bytes/nus-computing-team-wins-best-paper-award-at-mmm-2026/"
+    },
+    {
+      "date": "Feb 2026",
+      "text": "Our MusicSem preprint pairs music with listeners’ own descriptions.",
+      "paper": "MusicSem"
+    },
+    {
+      "date": "Jan 2026",
+      "text": "Our paper on discrete diffusion for bundle construction was accepted at ICLR 2026.",
+      "paper": "DDBC"
+    },
+    {
+      "date": "Dec 2025",
+      "text": "VibeMus won the Best Demo Award at MMAsia 2025.",
+      "paper": "VibeMus"
+    }
+  ],
+  "service": [
+    {
+      "title": "Peer review",
+      "text": "ACM Multimedia and NeurIPS (2025, 2026), MMM (2026, 2027) and MMAsia (2027)."
+    },
+    {
+      "title": "Teaching",
+      "text": "At NUS, I led weekly tutorials and designed assignments and exam questions for Reinforcement Learning and Sequential Decision Making."
+    },
+    {
+      "title": "Mentoring",
+      "text": "I mentored an undergraduate researcher on VibeMus and supervised three undergraduate projects in the 2026 Summer Research Program at NUS."
+    }
+  ],
+  "beyond": [
+    {
+      "title": "Theatre",
+      "text": "I studied drama literature alongside computer science at Tsinghua. I still write plays."
+    },
+    {
+      "title": "Photography",
+      "text": "I led photography and visual design for six events in Tsinghua’s computer science department."
+    },
+    {
+      "title": "Art and technology",
+      "text": "I led a team of computer science and fine arts students at Tsinghua. We built generative art tools and organized a campus exhibition."
+    }
+  ],
+  "gallery": {
+    "title": "Life, in other modalities.",
+    "photos": [
+      {
+        "src": "assets/img/life/dunes.webp",
+        "alt": "A camel caravan crosses the long shadows on a sand dune.",
+        "place": "Morocco",
+        "year": "2025"
+      },
+      {
+        "src": "assets/img/life/tower.webp",
+        "alt": "A stone tower above the trees against a deep blue sky.",
+        "place": "Edinburgh",
+        "year": "2025"
+      },
+      {
+        "src": "assets/img/life/arches.webp",
+        "alt": "A curved arcade reflected in a sunlit courtyard.",
+        "place": "Morocco",
+        "year": "2025"
+      },
+      {
+        "src": "assets/img/life/maple.webp",
+        "alt": "Crimson autumn leaves fill the frame.",
+        "place": "Edinburgh",
+        "year": "2025"
+      },
+      {
+        "src": "assets/img/life/rooftops.webp",
+        "alt": "Pale rooftops beneath a dark bank of clouds.",
+        "place": "Morocco",
+        "year": "2025"
+      },
+      {
+        "src": "assets/img/life/garden.webp",
+        "alt": "Autumn trees surround a garden in the afternoon light.",
+        "place": "Edinburgh",
+        "year": "2025"
+      },
+      {
+        "src": "assets/img/life/textiles.webp",
+        "alt": "Sunlight falls on patterned textiles at a market stall.",
+        "place": "Morocco",
+        "year": "2025"
+      }
+    ]
+  }
 }

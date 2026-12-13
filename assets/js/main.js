@@ -33,112 +33,19 @@ function icon(name) {
 }
 
 function renderLinks(profile) {
-  const container = qs('#quickLinks');
-  if (!container) return;
-  container.innerHTML = '';
-
-  const openLinks = profile?.links_open || [];
-  const copyLinks = profile?.links_copy || [];
-
-  const getLinkIcon = (l) => {
-    const lower = (l.label || '').toLowerCase();
-    const url = String(l.url || '').toLowerCase();
-    if (lower.includes('github') || url.includes('github')) return 'github';
-    if (lower.includes('linkedin') || url.includes('linkedin')) return 'linkedin';
-    if (lower.includes('scholar') || url.includes('scholar.google')) return 'scholar';
-    if (lower.includes('xiaohongshu') || lower.includes('xhs')) return 'xhs';
-    if (lower.includes('email') || url.startsWith('mailto:')) return 'email';
-    return 'link';
-  };
-
-  const rowOpen = el('div', { class: 'linksRow linksRow--icons' });
-  for (const l of openLinks) {
-    const ico = getLinkIcon(l);
-    const a = el('a', {
-      class: 'linkIcon',
-      href: l.url,
-      target: '_blank',
-      rel: 'noreferrer',
-      'aria-label': l.label
-    }, [el('span', { class: 'linkIcon__ico', html: icon(ico) })]);
-    rowOpen.appendChild(a);
-  }
-
-  const rowCopy = el('div', { class: 'linksRow linksRow--icons' });
-  for (const l of copyLinks) {
-    const btn = el('button', {
-      class: 'pill pill--copy',
-      type: 'button',
-      'data-copy': l.copy || '',
-      'data-toast': l.toast || 'Copied'
-    }, [
-      el('span', { class: 'pill__ico', html: icon('copy') }),
-      el('span', {}, [l.label]),
-      el('span', { class: 'pill__ext', html: icon('copy') })
-    ]);
-    rowCopy.appendChild(btn);
-  }
-
-  container.appendChild(rowOpen);
-  container.appendChild(el('div', { class: 'linksBreak', 'aria-hidden': 'true' }));
-  container.appendChild(rowCopy);
-
-  // Wire copy behavior
-  qsa('[data-copy]', container).forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const text = btn.getAttribute('data-copy') || '';
-      const msg = btn.getAttribute('data-toast') || 'Copied';
-      if (!text) {
-        toast('Nothing to copy');
-        return;
-      }
-      try {
-        await navigator.clipboard.writeText(text);
-        toast(msg);
-      } catch (e) {
-        // Fallback
-        const ta = el('textarea', { style: 'position:fixed;left:-9999px;top:-9999px;' }, [text]);
-        document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
-        try {
-          document.execCommand('copy');
-          toast(msg);
-        } catch (e2) {
-          toast('Copy failed');
-        } finally {
-          ta.remove();
-        }
-      }
-    });
-  });
-}
-
-function renderTimeline(items, mountId) {
-  const mount = qs(mountId);
-  if (!mount) return;
-  mount.innerHTML = '';
-
-  for (const it of items || []) {
-    const title = it.school ? it.school : it.title;
-    const sub = it.school ? it.degree : '';
-    const right = `${it.dates}${it.location ? ' · ' + it.location : ''}`;
-
-    const bullets = (it.details || it.highlights || []).map(x => el('li', {}, [x]));
-
-    mount.appendChild(
-      el('div', { class: 'card timelineItem' }, [
-        el('div', { class: 'timelineItem__top' }, [
-          el('div', {}, [
-            el('div', { class: 'timelineItem__title' }, [title]),
-            sub ? el('div', { class: 'timelineItem__sub' }, [sub]) : el('div')
-          ]),
-          el('div', { class: 'timelineItem__dates' }, [right])
-        ]),
-        bullets.length ? el('ul', { class: 'timelineItem__bullets' }, bullets) : el('div')
-      ])
-    );
-  }
+  const links = qs('#quickLinks');
+  const buttons = [];
+  const makeLink = (l) => el('a', { href:l.url, target:'_blank', rel:'noopener noreferrer' },
+    [el('span',{html:icon(l.label==='Google Scholar'?'scholar':l.label.toLowerCase())}),l.label]);
+  const copyControl = (l) => el('button',{type:'button', title:'Copy '+l.label, 'aria-label':'Copy '+l.label,
+    onclick: async () => {
+      try { await navigator.clipboard.writeText(l.copy); toast(l.toast); }
+      catch { window.prompt('Copy '+l.label, l.copy); }
+    }},[el('span',{html:icon(l.label==='Email'?'email':'copy')}),l.label==='Email'?l.copy:l.label]);
+  for(const l of profile.links_copy) if(l.label==='Email') buttons.push(copyControl(l));
+  for(const l of profile.links_open) buttons.push(makeLink(l));
+  for(const l of profile.links_copy) if(l.label!=='Email') buttons.push(copyControl(l));
+  links.replaceChildren(...buttons);
 }
 
 function renderEducation(schools) {
@@ -176,105 +83,20 @@ function renderEducation(schools) {
 }
 
 
-function renderPublications(pubs) {
-  const mount = qs('#pubList');
-  if (!mount) return;
-  mount.innerHTML = '';
-
-  const sorted = [...(pubs || [])].sort((a, b) => {
-    const ya = Number(a.year || 0);
-    const yb = Number(b.year || 0);
-    if (yb !== ya) return yb - ya;
-    return String(a.title || '').localeCompare(String(b.title || ''));
-  });
-
-  for (const p of sorted) {
-    const href = p.pdf ? `assets/papers/${p.pdf}` : null;
-
-    const titleNode = href
-      ? el('a', { class: 'pubTitleLink', href, target: '_blank', rel: 'noreferrer' }, [p.title])
-      : el('span', { class: 'pubTitleLink is-disabled' }, [p.title]);
-
-    mount.appendChild(
-      el('article', { class: 'card' }, [
-        el('h3', { class: 'card__title' }, [titleNode]),
-        el('div', { class: 'card__meta' }, [`${p.venue} · ${p.year}`]),
-        el('div', { class: 'card__meta' }, [p.authors])
-      ])
-    );
+function renderExperience(exp) {
+  for (const role of [...exp.research,...exp.internship]) {
+    const logo=el('img',{src:role.logo,alt:'',class:'expLogo',loading:'lazy'});
+    qs('#expList').append(el('article',{class:'role'},[logo,
+      el('div',{},[el('h3',{},[role.org]),el('div',{class:'position'},[role.role]),el('p',{},[role.summary])]),
+      el('span',{class:'expOrg__dates'},[role.dates])
+    ]));
   }
 }
 
-function renderExperience(exp) {
-  const mount = qs('#expList');
-  if (!mount) return;
-  mount.innerHTML = '';
-
-  const addSection = (label) => {
-    mount.appendChild(el('h3', { class: 'expSectionTitle' }, [label]));
-  };
-
-  const renderResearchOrg = (e) => {
-    const logo = e.logo
-      ? el('img', { class: 'expLogo', src: e.logo, alt: `${e.org} logo`, loading: 'lazy' })
-      : null;
-
-    const top = el('div', { class: 'expOrg__top' }, [
-      el('div', { class: 'expOrg__title' }, [`${e.role} at ${e.org}`]),
-      el('div', { class: 'expOrg__right' }, [
-        logo || el('div'),
-        el('div', { class: 'expOrg__dates' }, [e.dates])
-      ])
-    ]);
-
-    const focus = e.focus
-      ? el('div', { class: 'expOrg__focus' }, [el('em', {}, [`Focus: ${e.focus}`])])
-      : el('div');
-
-    const projects = el('div', { class: 'expProjects' }, (e.projects || []).map(pr => {
-      const header = el('div', { class: 'expProject__header' }, [
-        el('div', { class: 'expProject__name' }, [
-          el('span', { class: 'expProject__label' }, ['Research: ']),
-          el('span', { class: 'expProject__title' }, [pr.name]),
-          pr.status ? el('span', { class: 'expProject__status' }, [` ${pr.status}`]) : el('span')
-        ])
-      ]);
-
-      const bullets = el('ul', { class: 'expBullets' }, (pr.bullets || []).map(b => el('li', {}, [b])));
-
-      return el('div', { class: 'expProject' }, [header, bullets]);
-    }));
-
-    return el('div', { class: 'card expOrg' }, [top, focus, projects]);
-  };
-
-  const renderInternship = (e) => {
-    const logo = e.logo
-      ? el('img', { class: 'expLogo', src: e.logo, alt: `${e.org} logo`, loading: 'lazy' })
-      : null;
-
-    const top = el('div', { class: 'expOrg__top' }, [
-      el('div', { class: 'expOrg__title' }, [`${e.role} at ${e.org}`]),
-      el('div', { class: 'expOrg__right' }, [
-        logo || el('div'),
-        el('div', { class: 'expOrg__dates' }, [e.dates])
-      ])
-    ]);
-
-    const bullets = el('ul', { class: 'expBullets' }, (e.bullets || []).map(b => el('li', {}, [b])));
-
-    return el('div', { class: 'card expOrg' }, [top, bullets]);
-  };
-
-  if (exp && Array.isArray(exp.research) && exp.research.length) {
-    addSection('Research Experience');
-    for (const e of exp.research) mount.appendChild(renderResearchOrg(e));
-  }
-
-  if (exp && Array.isArray(exp.internship) && exp.internship.length) {
-    addSection('Internship Experience');
-    for (const e of exp.internship) mount.appendChild(renderInternship(e));
-  }
+function renderNotes(id,items) {
+  for(const item of items) qs('#'+id+' .triptych').append(el('div',{},[
+    el('h3',{},[item.title]),el('p',{},[item.text])
+  ]));
 }
 
 function renderSkills(groups) {
@@ -317,45 +139,38 @@ function renderHonors(items) {
 }
 
 function setupNav() {
-  const btn = qs('#navToggle');
-  const menu = qs('#navMenu');
-  if (!btn || !menu) return;
-
-  btn.addEventListener('click', () => {
-    const open = menu.classList.toggle('is-open');
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-
-  qsa('a', menu).forEach(a => a.addEventListener('click', () => {
-    menu.classList.remove('is-open');
-    btn.setAttribute('aria-expanded', 'false');
-  }));
+  const header=qs('header'), anchors=qsa('#navMenu a');
+  const sections=anchors.map(a=>qs(a.hash));
+  let current=anchors[0];
+  function track(){
+    const bottom=scrollY+innerHeight>=document.documentElement.scrollHeight-3;
+    const cutoff=header.getBoundingClientRect().bottom+50;
+    const index=bottom ? anchors.length-1 : Math.max(0,sections.findLastIndex(s=>s.getBoundingClientRect().top<=cutoff));
+    const active=anchors[index];
+    if(current===active)return;
+    current.removeAttribute('aria-current');
+    current=active;
+    current.setAttribute('aria-current','location');
+  }
+  window.addEventListener('scroll',track,{passive:true});
+  window.addEventListener('resize',track);
+  track();
 }
-
-function setupThemeToggle() {
-  const btn = qs('#themeToggle');
-  if (!btn) return;
-
-  const root = document.documentElement;
-
-  const apply = (theme) => {
-    const t = theme === 'dark' ? 'dark' : 'light';
-    root.dataset.theme = t;
-    localStorage.setItem('theme', t);
-    btn.innerHTML = t === 'dark'
-      ? `${icon('sun')}<span>Light</span>`
-      : `${icon('moon')}<span>Dark</span>`;
-    btn.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+function setupThemeToggle(){
+  const btn=qs('#themeToggle'), root=document.documentElement;
+  function refresh(){
+    const dark=root.dataset.theme==='dark';
+    btn.innerHTML=icon(dark?'sun':'moon');
+    btn.title=dark?'Switch to light mode':'Switch to dark mode';
+    btn.setAttribute('aria-label',btn.title);
+  }
+  btn.onclick=()=>{
+    root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
+    try{localStorage.setItem('theme',root.dataset.theme);}catch{}
+    refresh();
   };
-
-  const saved = localStorage.getItem('theme');
-  apply(saved === 'dark' ? 'dark' : 'light');
-
-  btn.addEventListener('click', () => {
-    apply(root.dataset.theme === 'dark' ? 'light' : 'dark');
-  });
+  refresh();
 }
-
 function toast(message) {
   const t = qs('#toast');
   if (!t) return;
@@ -367,78 +182,48 @@ function toast(message) {
 
 
 async function init() {
-  setupNav();
   setupThemeToggle();
 
   try {
-    let data;
-    try {
-      const res = await fetch('data.json', { cache: 'no-cache' });
-      if (!res.ok) throw new Error(`Failed to load data.json: ${res.status}`);
-      data = await res.json();
-    } catch (e) {
-      const res = await fetch('assets/data/content.json', { cache: 'no-cache' });
-      if (!res.ok) throw new Error(`Failed to load content.json: ${res.status}`);
-      data = await res.json();
+    const res=await fetch('data.json',{cache:'no-cache'});
+    if(!res.ok) throw new Error('Cannot load data');
+    const data=await res.json();
+    const person=data.profile;
+    for(const selector of ['#brandName','#nameHeading','#footerName']) qs(selector).textContent=person.name_en;
+    qs('#nameZh').textContent=person.name_zh;
+    qs('.affiliation').lastChild.textContent=person.affiliation;
+    const time=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Singapore',hour:'2-digit',minute:'2-digit'});
+    function tick(){
+      const date=new Date();
+      qs('#footerYear').textContent=date.getFullYear();
+      qs('#localTime').textContent=person.location+' · '+time.format(date);
     }
-
-    // Header / footer name
-    qs('#brandName').textContent = data.profile.name_en;
-    qs('#footerName').textContent = data.profile.name_en;
-    qs('#footerYear').textContent = String(new Date().getFullYear());
-
-    // Hero
-    const nameHeading = qs('#nameHeading');
-    const nameZh = qs('#nameZh');
-    if (nameHeading && nameZh) {
-      if (nameHeading.childNodes && nameHeading.childNodes.length) {
-        nameHeading.childNodes[0].nodeValue = `${data.profile.name_en} `;
-      } else {
-        nameHeading.textContent = `${data.profile.name_en} `;
-        nameHeading.appendChild(nameZh);
-      }
-      nameZh.textContent = `(${data.profile.name_zh})`;
-    }
-
-    const headlineNode = qs('#headline');
-    if (headlineNode) {
-      headlineNode.textContent = '';
-      headlineNode.classList.add('is-hidden');
-    }
-
-    const about = qs('#aboutText');
-    about.innerHTML = '';
-    for (const p of data.profile.about || []) {
-      about.appendChild(el('p', {}, [p]));
-    }
-    if (data.profile.headline) {
-      about.appendChild(el('h3', { class: 'hero__sectionTitle' }, ['Research Interests']));
-      about.appendChild(el('p', { class: 'hero__headline' }, [data.profile.headline]));
-    }
-
-    // Photo fallback
-    const photo = qs('#profilePhoto');
-    if (photo) {
-      photo.src = data.profile.photo.src;
-      photo.alt = data.profile.photo.alt;
-      photo.onerror = () => {
-        photo.onerror = null;
-        photo.src = data.profile.photo.placeholder;
-      };
-    }
-
-    renderLinks(data.profile);
-
-    // Sections
-    renderPublications(data.publications);
+    tick();setInterval(tick,30000);
+    const about=qs('#aboutText');
+    for(const text of person.about) about.append(el('p',{},[text]));
+    const photo=qs('#profilePhoto');
+    photo.alt=person.photo.alt;
+    photo.onerror=()=>{photo.onerror=null; photo.src=person.photo.placeholder;};
+    if(photo.getAttribute('src')!==person.photo.src)photo.src=person.photo.src;
+    renderLinks(person);
+    qs('#cv').href=person.cv;
+    renderNews(data.news);
+    renderPublications(data.publications,person.name_en,data.research);
+    renderNotes('service',data.service);
+    renderNotes('beyond',data.beyond);
+    renderGallery(data.gallery);
+    renderResearch(data.research,data.publications);
     renderEducation(data.education);
     renderExperience(data.experience);
     renderSkills(data.skills);
     renderHonors(data.honors);
-
-  } catch (e) {
-    console.error('Failed to load content.json', e);
+    setupNav();
+    if(location.hash==='#skills')qs('#skills').open=true;
+    if(location.hash && document.getElementById(location.hash.slice(1))) document.getElementById(location.hash.slice(1)).scrollIntoView({behavior:'instant'});
+  } catch(e) {
+    console.error(e);
+    qs('#resultCount').className='error';
+    qs('#resultCount').textContent='Could not load the profile. Please reload the page.';
   }
 }
-
 init();
