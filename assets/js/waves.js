@@ -17,19 +17,18 @@
     canvas.width = Math.round(w*scale);
     canvas.height = Math.round(h*scale);
     ctx.setTransform(scale,0,0,scale,0,0);
-    const dark = document.documentElement.dataset.theme === 'dark';
-    const graphite = dark ? '197,201,191' : '84,88,81';
-    const stone = dark ? '200,192,179' : '129,123,107';
+    const graphite = '84,88,81';
+    const stone = '129,123,107';
     const rgb = (color,a)=>'rgba('+color+','+a+')';
     ink = ctx.createLinearGradient(0,0,w,0);
     const stops = compact
       ? [[0,.32],[.12,.075],[.42,.025],[.64,.045],[.92,.14],[1,.38]]
       : [[0,.45],[.068,.07],[.18,.016],[.51,.016],[.59,.06],[.71,.34],[.85,.27],[1,.58]];
     stops.forEach(([x,a])=>ink.addColorStop(x,rgb(x===1?stone:graphite,a)));
-    dots = dark ? '#d2cab9' : '#75746b';
+    dots = '#75746b';
     const radius = Math.min(w*.47,560);
     field = ctx.createRadialGradient(w*.81,h*.5,0,w*.81,h*.5,radius);
-    field.addColorStop(0,rgb(graphite,dark ? .08 : .035));
+    field.addColorStop(0,rgb(graphite,.035));
     field.addColorStop(.68,rgb(graphite,.016));
     field.addColorStop(1,rgb(graphite,0));
     draw();
@@ -100,7 +99,6 @@
   document.addEventListener('visibilitychange',refresh);
   motion.addEventListener('change',refresh);
   addEventListener('scroll',()=>{cursor.target=0;},{passive:true});
-  new MutationObserver(resize).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   const observer=new ResizeObserver(resize);
   observer.observe(canvas);
   new IntersectionObserver(([entry])=>{

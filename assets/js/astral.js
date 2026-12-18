@@ -76,13 +76,12 @@
     seed=4713;
     c.resetTransform();
     c.clearRect(0,0,surface.width,surface.height);
-    const dark=root.dataset.theme==='dark';
-    const copper=dark?'#d2cfc5':'#55584f',clay=dark?'#b3b4ac':'#62675d';
+    const copper='#55584f',clay='#62675d';
     const accent=getComputedStyle(root).getPropertyValue('--signal').trim();
     c.save();c.translate(960,0);c.scale(2,2);
     c.lineCap="round";c.lineJoin="round";
     const paper=getComputedStyle(root).getPropertyValue('--bg').trim();
-    const sienna=dark?'#cecbbf':'#45433b', ochre=dark?'#c0bcaf':'#6b695c';
+    const sienna='#45433b', ochre='#6b695c';
     const ink=c.createLinearGradient(-270,-185,225,205);
     ink.addColorStop(0,clay);ink.addColorStop(.44,sienna);ink.addColorStop(1,copper);
     function paint(color,alpha){
@@ -241,6 +240,5 @@
   }
   const observer = new ResizeObserver(entries => entries.forEach(e=>crop(e.target)));
   plates.forEach(plate => observer.observe(plate));
-  new MutationObserver(engrave).observe(root,{attributes:true,attributeFilter:['data-theme']});
   engrave();
 })();
