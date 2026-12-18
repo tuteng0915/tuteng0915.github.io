@@ -343,10 +343,10 @@
         "summary": "I worked on knowledge graph reasoning and sports commentary, and led the experimental design and analysis for ContextCam."
       },
       {
-        "org": "Research Center of Positive Psychology, Tsinghua University",
+        "org": "Positive Psychology Research Center, Tsinghua University",
         "role": "Research Assistant",
         "dates": "Sep 2021 - Jan 2022",
-        "logo": "assets/img/THU.jpg",
+        "logo": "assets/img/thu-positive-psychology.svg",
         "summary": "I applied natural language processing to emotion recognition in counseling recordings."
       }
     ],
